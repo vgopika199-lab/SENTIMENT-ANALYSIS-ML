@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Sentiment Prediction{% endblock %}
+
+{% block content %}
+
+<section class="prediction-page">
+
+    <div class="prediction-header">
+
+        <span class="page-badge">
+            AI SENTIMENT ENGINE
+        </span>
+
+        <h1>
+            Analyze a Customer Review
+        </h1>
+
+        <p>
+            Enter a review and let the model determine its sentiment.
+        </p>
+
+    </div>
+
+    <div class="prediction-grid">
+
+        <div class="prediction-card">
+
+            <form method="POST">
+
+                <label class="textarea-label">
+                    Customer Review
+                </label>
+
+                <textarea
+                    name="review"
+                    id="review"
+                    maxlength="1000"
+                    placeholder="Example: I love this product, the sound quality is excellent..."
+                    required
+                >{{ review }}</textarea>
+
+                <div class="textarea-footer">
+                    <span>AI-powered text analysis</span>
+                    <span id="char-count">0 / 1000</span>
+                </div>
+
+                <button type="submit" class="analyze-btn">
+                    Analyze Sentiment
+                    <span>✦</span>
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if result %}
+
+        <div class="result-card {% if result == 'Positive' %}result-positive{% else %}result-negative{% endif %}">
+
+            <div class="result-circle">
+
+                {% if result == "Positive" %}
+                    ✓
+                {% else %}
+                    !
+                {% endif %}
+
+            </div>
+
+            <span class="result-label">
+                PREDICTED SENTIMENT
+            </span>
+
+            <h2>{{ result }}</h2>
+
+            <p>
+                The model classified your review as
+                <strong>{{ result|lower }}</strong>.
+            </p>
+
+            <div class="result-line"></div>
+
+            <div class="review-summary">
+                "{{ review }}"
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-result">
+
+            <div class="empty-icon">
+                ✦
+            </div>
+
+            <h3>Waiting for your review</h3>
+
+            <p>
+                Your prediction result will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

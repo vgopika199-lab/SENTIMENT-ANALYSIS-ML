@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}SentimentAI - Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            AI POWERED SENTIMENT ANALYSIS
+        </div>
+
+        <h1>
+            Understand Every
+            <span>Customer Voice.</span>
+        </h1>
+
+        <p>
+            Transform customer reviews into meaningful insights
+            using intelligent machine learning sentiment analysis.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if session.get("user_id") %}
+
+            <a href="{{ url_for('predict') }}" class="primary-btn">
+                Analyze Review
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('analytics') }}" class="secondary-btn">
+                View Analytics
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('login') }}" class="secondary-btn">
+                Sign In
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+
+        <div class="ai-card">
+
+            <div class="ai-header">
+                <div class="ai-avatar">✦</div>
+
+                <div>
+                    <strong>Sentiment AI</strong>
+                    <small>Live Analysis</small>
+                </div>
+
+                <div class="online-dot"></div>
+            </div>
+
+            <div class="review-preview">
+                "I absolutely love this product!"
+            </div>
+
+            <div class="sentiment-result">
+                <div class="result-icon positive">
+                    ✓
+                </div>
+
+                <div>
+                    <small>Detected Sentiment</small>
+                    <strong>Positive</strong>
+                </div>
+
+                <div class="confidence">
+                    94%
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="section-heading">
+
+        <span>POWERFUL FEATURES</span>
+
+        <h2>
+            Everything you need to understand reviews
+        </h2>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon purple">◉</div>
+            <h3>AI Prediction</h3>
+            <p>
+                Analyze customer reviews instantly with
+                machine learning.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon blue">⌁</div>
+            <h3>Smart Analytics</h3>
+            <p>
+                Explore sentiment trends and review
+                statistics through beautiful charts.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon pink">◈</div>
+            <h3>Secure Accounts</h3>
+            <p>
+                Create a private account with securely
+                hashed passwords.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
